@@ -6,7 +6,7 @@ await ev(()=>{const c=cen(P["1241"].p),sq=(x,y)=>[[c[0]+x,c[1]+y],[c[0]+x+5,c[1]
 it=it.filter(x=>x.t!=="crop");it.push({t:"crop",id:"cZ",k:"Zafferano",l:"Zaff",p:sq(0,7),v:"1241",y:String(YEAR()),pl:[],tr:[],ck:[]});setSeason(String(YEAR()));save()});
 await ev(()=>setMode("gest","sp"));await p.waitForTimeout(200);
 const s0=await ev(()=>({l:slLists().length,i:slItems("seed-sl-2027").length,seed:cfg.x.seedSl}));
-chk('lista di partenza creata',s0.l===1&&s0.i>=60&&s0.seed===6,s0);
+chk('lista di partenza creata',s0.l===1&&s0.i>=60&&s0.seed===7,s0);
 await p.reload();await p.waitForTimeout(500);
 chk('seed non duplicato dopo ricarica',await ev(()=>slLists().length===1&&slItems("seed-sl-2027").length>=60),0);
 // spunta bulbi (coltura zafferano assegnata) → costo sulla coltura

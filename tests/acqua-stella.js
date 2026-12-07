@@ -16,4 +16,7 @@ await ev(()=>{sel=it.findIndex(x=>x.id==="cF");full=true;ptab="tech";panel()});a
 chk('scheda coltura mostra Stella alpina',await ev(()=>[...document.querySelectorAll('#ip .spc b')].some(x=>x.textContent==="Stella alpina")),0);
 await ev(()=>{ptab="ck";panel()});await p.waitForTimeout(150);await p.click('#ck-s');await p.waitForTimeout(150);
 chk('checklist suggerita include Stella alpina',await ev(()=>it.find(x=>x.id==="cF").ck.some(c=>c.t.startsWith("Stella alpina: "))),0);
+const sp=await ev(()=>{setMode("gest","sp");spesa();const c=it.find(x=>x.id==="s27-si-cist"),t=it.find(x=>x.id==="s27-si-tubi");return{c:c&&[c.q,c.up,c.pc],t:t&&[t.q,t.u,t.ml],n:it.filter(x=>x.n&&/Cisterna|Tubi dell/.test(x.n)).length,tot:slCost(c)}});
+chk('cisterna in lista spesa a 50 € da confermare',sp.c&&sp.c[0]===1&&+sp.c[1]===50&&sp.c[2]===false,sp);
+chk('voce tubi = lunghezza dei tubi in mappa (20 m)',sp.t&&sp.t[0]===20&&sp.t[1]==="m"&&sp.n===2,sp);
 console.log(R.join('\n'));console.log('errs',JSON.stringify(errs));await b.close()})();
