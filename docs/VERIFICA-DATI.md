@@ -44,3 +44,21 @@ Prezzi di semi, vasi, attrezzi, recinzione, essiccatore, imballaggi: non conferm
 - **Pioppino, hericium, auricularia su tronco:** legni confermati dal fornitore o dalla guida; tempi, temperature e rese **non confermati** (nessuna fonte trovata). Le schede lo dicono e rimandano alle istruzioni del fornitore.
 - **Spezie, fiori, frutti di bosco, aronia, castagne, api, ortica, bosco:** le checklist derivano dalle schede tecniche già presenti nell'app (stesse cifre); nessun dato nuovo.
 - **Prato e Altro:** nessuna scheda da fonte, solo un promemoria da compilare.
+
+## v56 — Stella alpina (prova), cisterna e tubi, limiti gratuiti
+
+### Stella alpina (Leontopodium nivale subsp. alpinum) — DA TESTARE
+Confermato da fonti (cosedicasa, Sativa Rheinau/Macrolibrarsi, Folia Geobotanica 2014, RSI):
+- terreno ben drenato, calcareo e sabbioso, piena terra; teme i ristagni (marciume) e gli afidi;
+- semina marzo–aprile, vivaio marzo–maggio, trapianto maggio, 25 × 25 cm; fioritura estiva (giugno–settembre);
+- in natura 1400–3000 m su rocce calcaree, praterie aperte e povere; la peluria protegge dal sole, non dal freddo.
+NON confermato (scritto come tale nell'app):
+- coltivabilità a Maccagno (circa 200–300 m, umido): nessuna fonte; è una prova;
+- germinazione/stratificazione, resa e tempi: nessun dato indipendente;
+- se la specie è nell'elenco della L.R. Lombardia 10/2008 (non trovato il testo dell'elenco) e se la vendita di fiori coltivati richiede qualcosa: da chiedere a CAA/Regione. Regola già nell'app: solo seme da vivaio, mai raccolta in natura.
+
+### Limiti piano gratuito (fonti: firebase.google.com/docs/firestore/pricing e /quotas; docs.github.com Pages limits)
+- Firestore Spark: 1 GiB dati, 50.000 letture/giorno, 20.000 scritture/giorno, 20.000 cancellazioni/giorno, 10 GiB/mese di traffico; documento max 1 MiB.
+- L'app usa UN documento (users/{uid}/maps/main). Dati con il seme completo: circa 18 KB (limite 1.024 KB). Avviso nell'app oltre 800 KB.
+- Scritture: invio ritardato di 4 s e raggruppato; tetto interno 1.500/giorno per dispositivo (limite 20.000). Letture: una a ogni cambio del documento.
+- GitHub Pages: sito max 1 GB (progetto circa 0,9 MB), banda 100 GB/mese soft, 10 build/ora soft; il piano Free richiede repository pubblico (il sito è pubblico, i dati no: stanno nel tuo Firebase dietro login).
