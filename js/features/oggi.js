@@ -13,8 +13,8 @@ q.innerHTML=`<div class="qh"><i style="background:${col}"></i><div><b>${E(title)
 q.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;if(a==="x"){sel=null;draw();panel()}else if(a==="f"||a==="t"||a==="c"||a==="tr"){ptab=a==="t"?"tech":a==="c"?"ck":a==="tr"?"tr":"data";full=true;panel()}else if(a==="fz"){sel=null;full=false;enterFocus(o);draw();panel();updPlace()}else if(a==="r"){b.textContent=fence(pc?null:o,k)?"Recintato":"Già recintato"}else if(a==="d"){const k=sel;askConfirm("Eliminare "+NOUN(it[k])+"?","L'operazione non può essere annullata.",{ok:"Elimina",danger:1}).then(y=>{if(y&&sel===k){it.splice(sel,1);sel=null;save();draw();panel()}})}}}
 function oggi(){const el=$("og");if(!el)return;const td=today(),V=evts(),lim=addD(td,14),cr=crops();OG=V;
 let h=`<div class="og-h"><b>Oggi</b><span>${new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</span></div>`;
-if(!cr.length){el.innerHTML=h+kpis(V,td,lim)+stTeaser()+vivBlk(lim)+emp("Non hai ancora nessuna coltura. Disegnane una sulla mappa: da lì compariranno scadenze, fasi e promemoria.","Vai a Disegna","draw");return}
-h+=kpis(V,td,lim);
+if(!cr.length){el.innerHTML=h+kpis(V,td,lim)+promBlk()+vivBlk(lim)+emp("Non hai ancora nessuna coltura. Disegnane una sulla mappa: da lì compariranno scadenze, fasi e promemoria.","Vai a Disegna","draw");return}
+h+=kpis(V,td,lim)+promBlk();
 const ck=x=>x.ck!=null,row=x=>{const i=V.indexOf(x);return`<div class="ev2 ${ck(x)&&!x.done&&x.d<td?"late":""}">${ck(x)?`<input type="checkbox" data-a="${i}" ${x.done?"checked":""} aria-label="Segna come fatto">`:"<span style='width:16px'></span>"}<span data-o="${i}" style="cursor:pointer"><b>${fd(x.d)}${x.e&&x.e!==x.d?"–"+fd(x.e):""}</b> · ${x.t}: ${E(x.s)}</span></div>`};
 const late=V.filter(x=>ck(x)&&!x.done&&x.d<td),soon=V.filter(x=>!(ck(x)&&x.done)&&x.d>=td&&x.d<=lim),on=V.filter(x=>x.t==="Raccolto"&&x.d<td&&(x.e||x.d)>=td);
 let any=false;
@@ -26,7 +26,7 @@ if(ph.length){any=true;h+="<h4>Fasi in corso</h4>"+ph.map(o=>{const nx=(o.ck||[]
 const R={};cr.filter(o=>o.k==="Funghi").forEach(o=>(o.tr||[]).forEach(t=>{if(trStat(t)[2]){(R[o.id]=R[o.id]||{o,m:{}}).m[t.sp]=(R[o.id].m[t.sp]||0)+1}}));
 const rk=Object.values(R);if(rk.length){any=true;h+="<h4>Tronchi pronti</h4>"+rk.map(r=>`<button class="ev" data-c="${it.indexOf(r.o)}" data-pt="tr"><span>${Object.entries(r.m).map(([k,n])=>n+" "+E(k.toLowerCase())).join(" · ")}</span></button>`).join("")}
 const lx=V.filter(x=>x.t==="Scadenza lotto"&&x.d<=addD(td,60));if(lx.length){any=true;const ex=lx.filter(x=>x.d<td).length;h+=`<h4>Magazzino</h4><button class="ev" data-go="st"><span>${ex?ex+" lotti scaduti · ":""}${lx.length-ex} in scadenza entro 60 giorni</span></button>`}
-h+=stTeaser();const un=cr.filter(o=>!o.sd&&!o.h1);if(un.length){any=true;h+="<h4>Da pianificare</h4>"+un.slice(0,4).map(o=>`<button class="ev" data-c="${it.indexOf(o)}"><span><b>${E(cname(o))}</b> · imposta semina e raccolto</span></button>`).join("")+(un.length>4?`<p class="mut">e altre ${un.length-4}.</p>`:"")}
+const un=cr.filter(o=>!o.sd&&!o.h1);if(un.length){any=true;h+="<h4>Da pianificare</h4>"+un.slice(0,4).map(o=>`<button class="ev" data-c="${it.indexOf(o)}"><span><b>${E(cname(o))}</b> · imposta semina e raccolto</span></button>`).join("")+(un.length>4?`<p class="mut">e altre ${un.length-4}.</p>`:"")}
 const rw=cr.flatMap(o=>rotWarn(o).map(w=>({o,w})));if(rw.length){any=true;h+="<h4>Rotazione</h4>"+rw.map(r=>`<button class="ev" data-c="${it.indexOf(r.o)}"><span><b>${E(cname(r.o))}</b> · stesso punto del ${r.w.y}</span></button>`).join("")}
 {const vb=vivBlk(lim);if(vb){any=true;h+=vb}}h+=consOggi(cr);
 if(!any)h+=`<p class="mut">Niente in scadenza nei prossimi 14 giorni. Registra il lavoro svolto nel Diario o aggiungi scadenze alle checklist delle colture.</p>`;

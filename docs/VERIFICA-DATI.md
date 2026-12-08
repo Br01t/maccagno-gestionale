@@ -62,3 +62,8 @@ NON confermato (scritto come tale nell'app):
 - L'app usa UN documento (users/{uid}/maps/main). Dati con il seme completo: circa 18 KB (limite 1.024 KB). Avviso nell'app oltre 800 KB.
 - Scritture: invio ritardato di 4 s e raggruppato; tetto interno 1.500/giorno per dispositivo (limite 20.000). Letture: una a ogni cambio del documento.
 - GitHub Pages: sito max 1 GB (progetto circa 0,9 MB), banda 100 GB/mese soft, 10 build/ora soft; il piano Free richiede repository pubblico (il sito è pubblico, i dati no: stanno nel tuo Firebase dietro login).
+
+## v58 — Costo totale, stampa con legenda, promemoria stagionali
+- Spesa: ogni voce accetta quantità × prezzo oppure un costo totale (il totale, se indicato, vale al posto del prezzo). Voce tubi: metri = somma dei tubi tracciati sulla mappa.
+- Stampa: «Stampa vista» e «Stampa tutte le mappe» includono la legenda (solo gli elementi presenti); PDF dalla finestra di stampa.
+- Promemoria stagionali (Oggi): finestre di semina in vivaio, trapianto, semina diretta e raccolta del calendario di riferimento per le specie che coltivi, più semine/raccolti programmati sulle colture. Il calendario è di riferimento (non una fonte verificata per Maccagno): modificabile per specie.

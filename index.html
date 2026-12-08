@@ -1,15 +1,15 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><script>try{var _t=localStorage.getItem("maccagno-theme");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><title>Mappa dei terreni di Maccagno</title><meta name="theme-color" content="#2f6f4f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mappa Maccagno"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/01-base.css?v=57">
-<link rel="stylesheet" href="css/02-tema.css?v=57">
-<link rel="stylesheet" href="css/03-componenti.css?v=57">
-<link rel="stylesheet" href="css/04-barra-laterale.css?v=57">
-<link rel="stylesheet" href="css/05-vivaio.css?v=57">
-<link rel="stylesheet" href="css/06-gestione-tipi.css?v=57">
-<link rel="stylesheet" href="css/07-gestione-mobile.css?v=57">
-<link rel="stylesheet" href="css/08-moduli.css?v=57">
-<link rel="stylesheet" href="css/09-strumenti-mappa.css?v=57">
-<link rel="stylesheet" href="css/10-rifiniture.css?v=57">
-<link rel="stylesheet" href="css/11-spesa.css?v=57">
+<link rel="stylesheet" href="css/01-base.css?v=58">
+<link rel="stylesheet" href="css/02-tema.css?v=58">
+<link rel="stylesheet" href="css/03-componenti.css?v=58">
+<link rel="stylesheet" href="css/04-barra-laterale.css?v=58">
+<link rel="stylesheet" href="css/05-vivaio.css?v=58">
+<link rel="stylesheet" href="css/06-gestione-tipi.css?v=58">
+<link rel="stylesheet" href="css/07-gestione-mobile.css?v=58">
+<link rel="stylesheet" href="css/08-moduli.css?v=58">
+<link rel="stylesheet" href="css/09-strumenti-mappa.css?v=58">
+<link rel="stylesheet" href="css/10-rifiniture.css?v=58">
+<link rel="stylesheet" href="css/11-spesa.css?v=58">
 </head>
 <body><div class="lock" id="lock"><img src="icons/icon.svg" alt=""><b style="font-size:20px">Mappa dei terreni di Maccagno</b><button id="lk-b" disabled>Accedi con Google</button><div id="lk-m">Verifica accesso…</div><small style="color:#999">v18</small></div><main class="app">
 <header><h1><button id="home" type="button" title="Torna alla mappa" aria-label="Maccagno: torna alla mappa"><img src="icons/icon.svg" alt="" width="26" height="26">Maccagno</button></h1><div id="md-sw" class="seg" role="group" aria-label="Area di lavoro"><button type="button" data-m="map" class="on" aria-pressed="true">Mappa</button><button type="button" data-m="gest" aria-pressed="false">Gestione</button></div><div id="hb"><button id="h-q" type="button" aria-label="Azione rapida"></button><button id="h-s" type="button" aria-label="Cerca (Ctrl+K)" title="Cerca (Ctrl+K)"></button><button id="h-t" type="button"></button></div><div id="tabs" class="bar"></div></header>
@@ -36,7 +36,7 @@
 </div><div id="sdx"><div class="xp" data-x="vista"><details class="sec" open><summary>Vista mappa</summary><div class="row2"><label><input type="checkbox" id="gr" checked><span id="gl">Griglia</span></label><label><input type="checkbox" id="cx">Particelle vicine</label><label><input type="checkbox" id="sn" checked>Aggancio</label><label><input type="checkbox" id="ct">Dati catastali</label><label><input type="checkbox" id="dt">Date sulla mappa</label><label><input type="checkbox" id="dm" checked>Quote lati (m)</label><label><input type="checkbox" id="pn" checked>Numeri particelle</label></div><div class="mut" style="margin-top:10px">Livelli</div><div id="lay" class="row2"></div></details></div><div class="xp" data-x="dati"><details class="sec"><summary>Dati e stampa</summary>
 <div class="fs"><b>Dati</b><div class="row"><button id="ex">Scarica backup</button><button id="imb">Importa da file</button><button id="snb">Punti di ripristino</button><input type="file" id="im" accept=".json,application/json" hidden></div><p class="mut">Con l’accesso attivo i dati si sincronizzano da soli. «Punti di ripristino» elenca le copie automatiche di questo dispositivo; «Scarica backup» crea un file da conservare.</p></div>
 <div class="fs"><b>Sincronizzazione</b><div id="sy-t" class="syt mut"></div><div class="row"><button id="sy-n">Sincronizza ora</button></div><div class="row"><button id="sy-u">Invia i dati di questo dispositivo</button><button id="sy-d">Scarica dal cloud</button></div></div>
-<div class="fs"><b>Stampa</b><div class="row"><button id="pr">Stampa vista</button><button id="pa2">Stampa tutte le mappe</button></div></div>
+<div class="fs"><b>Stampa</b><div class="row"><button id="pr">Stampa vista con legenda</button><button id="pa2">Stampa tutte le mappe con legenda</button></div><div class="mut">Per un PDF scegli «Salva come PDF» nella finestra di stampa.</div></div>
 <div class="fs"><b>Account</b><div class="row"><button id="fb-b" hidden>Esci</button></div></div>
 <div class="fs"><button id="cl" class="danger">Cancella tutti i dati</button></div>
 <div hidden><button id="sh"></button><button id="fl-c"></button><button id="fl-o"></button><button id="fl-x" hidden></button><button id="sv"></button><button id="sm"></button></div></details>
@@ -95,79 +95,80 @@
 <div id="mgm" hidden role="dialog" aria-modal="true" aria-labelledby="mg-t"><div class="dl-c mgc"><div class="mgh"><h3 class="dl-t" id="mg-t">Tipi, gruppi e specie</h3><button id="mg-x" type="button" aria-label="Chiudi">✕</button></div><div id="mg-tabs"></div><div id="mg-b"></div><div class="mut" id="mg-m" role="status"></div></div></div>
 <div id="snm" hidden role="dialog" aria-modal="true" aria-labelledby="sn-t"><div class="dl-c"><h3 class="dl-t" id="sn-t">Punti di ripristino</h3><p class="dl-p">Copie dei dati salvate su questo dispositivo. Per tenerne una al sicuro usa «Scarica backup».</p><div id="snl"></div><div class="dl-b"><button id="sn-n" type="button">Crea ora</button><button id="sn-x" class="dl-ok" type="button">Chiudi</button></div></div></div>
 <section id="map"><div id="w"><svg id="m" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="zc"><button id="zi">+</button><button id="zo">−</button><button id="zr" title="Reimposta vista">⤢</button><button id="zn" title="Allinea al nord" aria-label="Allinea al nord"><svg viewBox="0 0 24 24" width="24" height="24"><g id="zna" style="transform-origin:12px 12px"><path d="M12 2l5 11H7z" fill="#c0392b"/><path d="M12 22l-5-9h10z" fill="#8a8f86"/></g></svg></button><button id="rl" class="dk" title="Ruota a sinistra (Alt+rotella)">↺</button><button id="rr" class="dk" title="Ruota a destra">↻</button></div><div id="plc" hidden></div><div id="cb" hidden></div><div id="rp"></div><div id="md" hidden><div id="ip"></div></div><div id="qm" hidden></div><div id="viv" hidden></div></section>
-</div></main><div id="pa"></div>
+</div></main><div id="pa"></div><div id="pl" class="plg"></div>
 <script src="firebase-config.js"></script>
 <script>if(window.FIREBASE_CONFIG&&FIREBASE_CONFIG.projectId)document.documentElement.classList.add("locked")</script>
-<script src="js/lib/qrcode.js?v=57"></script>
-<script src="js/core/dom.js?v=57"></script>
-<script src="js/core/util.js?v=57"></script>
-<script src="js/core/model.js?v=57"></script>
-<script src="js/core/store.js?v=57"></script>
-<script src="js/core/snapshots.js?v=57"></script>
-<script src="js/core/sync.js?v=57"></script>
-<script src="js/core/pwa.js?v=57"></script>
-<script src="js/ui/modal.js?v=57"></script>
-<script src="js/ui/components.js?v=57"></script>
-<script src="js/ui/nav.js?v=57"></script>
-<script src="js/ui/theme.js?v=57"></script>
-<script src="js/map/geometry.js?v=57"></script>
-<script src="js/map/viewport.js?v=57"></script>
-<script src="js/map/render.js?v=57"></script>
-<script src="js/map/tools.js?v=57"></script>
-<script src="js/features/oggi.js?v=57"></script>
-<script src="js/features/aree.js?v=57"></script>
-<script src="js/features/rotazione.js?v=57"></script>
-<script src="js/features/schede.js?v=57"></script>
-<script src="js/features/agenda.js?v=57"></script>
-<script src="js/features/diario.js?v=57"></script>
-<script src="js/features/vivaio.js?v=57"></script>
-<script src="js/features/gestione-tipi.js?v=57"></script>
-<script src="js/features/previsioni.js?v=57"></script>
-<script src="js/features/magazzino.js?v=57"></script>
-<script src="js/features/spesa.js?v=57"></script>
-<script src="js/features/ricette.js?v=57"></script>
-<script src="js/features/etichette.js?v=57"></script>
-<script src="js/features/riepilogo.js?v=57"></script>
-<script src="js/features/ricerca.js?v=57"></script>
-<script src="js/features/azioni-rapide.js?v=57"></script>
-<script src="js/features/produzione.js?v=57"></script>
-<script src="js/features/dati.js?v=57"></script>
-<script src="js/data/config.js?v=57"></script>
-<script src="js/data/species.js?v=57"></script>
-<script src="js/data/guide.js?v=57"></script>
-<script src="js/data/procedure.js?v=57"></script>
-<script src="js/data/icons.js?v=57"></script>
-<script src="js/data/spesa.js?v=57"></script>
-<script src="js/data/vivaio.js?v=57"></script>
-<script src="js/data/gruppi.js?v=57"></script>
-<script src="js/data/calendario.js?v=57"></script>
-<script src="js/data/consociazioni.js?v=57"></script>
-<script src="js/data/ricette.js?v=57"></script>
-<script src="js/data/etichette.js?v=57"></script>
-<script src="js/data/azioni.js?v=57"></script>
-<script src="js/data/macrogruppi.js?v=57"></script>
-<script src="js/state.js?v=57"></script>
-<script src="js/wire/a11y.js?v=57"></script>
-<script src="js/wire/errors.js?v=57"></script>
-<script src="js/wire/nav.js?v=57"></script>
-<script src="js/wire/theme.js?v=57"></script>
-<script src="js/wire/map.js?v=57"></script>
-<script src="js/wire/snapshots.js?v=57"></script>
-<script src="js/wire/oggi.js?v=57"></script>
-<script src="js/wire/agenda.js?v=57"></script>
-<script src="js/wire/diario.js?v=57"></script>
-<script src="js/wire/magazzino.js?v=57"></script>
-<script src="js/wire/spesa.js?v=57"></script>
-<script src="js/wire/ricette.js?v=57"></script>
-<script src="js/wire/etichette.js?v=57"></script>
-<script src="js/wire/riepilogo.js?v=57"></script>
-<script src="js/wire/ricerca.js?v=57"></script>
-<script src="js/wire/azioni-rapide.js?v=57"></script>
-<script src="js/wire/produzione.js?v=57"></script>
-<script src="js/wire/tipi.js?v=57"></script>
-<script src="js/wire/dati.js?v=57"></script>
-<script src="js/wire/sync.js?v=57"></script>
-<script src="js/wire/aree.js?v=57"></script>
-<script src="js/wire/pwa.js?v=57"></script>
-<script src="js/boot.js?v=57"></script>
-<script type="module" src="firebase-sync.js?v=57"></script></body></html>
+<script src="js/lib/qrcode.js?v=58"></script>
+<script src="js/core/dom.js?v=58"></script>
+<script src="js/core/util.js?v=58"></script>
+<script src="js/core/model.js?v=58"></script>
+<script src="js/core/store.js?v=58"></script>
+<script src="js/core/snapshots.js?v=58"></script>
+<script src="js/core/sync.js?v=58"></script>
+<script src="js/core/pwa.js?v=58"></script>
+<script src="js/ui/modal.js?v=58"></script>
+<script src="js/ui/components.js?v=58"></script>
+<script src="js/ui/nav.js?v=58"></script>
+<script src="js/ui/theme.js?v=58"></script>
+<script src="js/map/geometry.js?v=58"></script>
+<script src="js/map/viewport.js?v=58"></script>
+<script src="js/map/render.js?v=58"></script>
+<script src="js/map/tools.js?v=58"></script>
+<script src="js/features/oggi.js?v=58"></script>
+<script src="js/features/promemoria.js?v=58"></script>
+<script src="js/features/aree.js?v=58"></script>
+<script src="js/features/rotazione.js?v=58"></script>
+<script src="js/features/schede.js?v=58"></script>
+<script src="js/features/agenda.js?v=58"></script>
+<script src="js/features/diario.js?v=58"></script>
+<script src="js/features/vivaio.js?v=58"></script>
+<script src="js/features/gestione-tipi.js?v=58"></script>
+<script src="js/features/previsioni.js?v=58"></script>
+<script src="js/features/magazzino.js?v=58"></script>
+<script src="js/features/spesa.js?v=58"></script>
+<script src="js/features/ricette.js?v=58"></script>
+<script src="js/features/etichette.js?v=58"></script>
+<script src="js/features/riepilogo.js?v=58"></script>
+<script src="js/features/ricerca.js?v=58"></script>
+<script src="js/features/azioni-rapide.js?v=58"></script>
+<script src="js/features/produzione.js?v=58"></script>
+<script src="js/features/dati.js?v=58"></script>
+<script src="js/data/config.js?v=58"></script>
+<script src="js/data/species.js?v=58"></script>
+<script src="js/data/guide.js?v=58"></script>
+<script src="js/data/procedure.js?v=58"></script>
+<script src="js/data/icons.js?v=58"></script>
+<script src="js/data/spesa.js?v=58"></script>
+<script src="js/data/vivaio.js?v=58"></script>
+<script src="js/data/gruppi.js?v=58"></script>
+<script src="js/data/calendario.js?v=58"></script>
+<script src="js/data/consociazioni.js?v=58"></script>
+<script src="js/data/ricette.js?v=58"></script>
+<script src="js/data/etichette.js?v=58"></script>
+<script src="js/data/azioni.js?v=58"></script>
+<script src="js/data/macrogruppi.js?v=58"></script>
+<script src="js/state.js?v=58"></script>
+<script src="js/wire/a11y.js?v=58"></script>
+<script src="js/wire/errors.js?v=58"></script>
+<script src="js/wire/nav.js?v=58"></script>
+<script src="js/wire/theme.js?v=58"></script>
+<script src="js/wire/map.js?v=58"></script>
+<script src="js/wire/snapshots.js?v=58"></script>
+<script src="js/wire/oggi.js?v=58"></script>
+<script src="js/wire/agenda.js?v=58"></script>
+<script src="js/wire/diario.js?v=58"></script>
+<script src="js/wire/magazzino.js?v=58"></script>
+<script src="js/wire/spesa.js?v=58"></script>
+<script src="js/wire/ricette.js?v=58"></script>
+<script src="js/wire/etichette.js?v=58"></script>
+<script src="js/wire/riepilogo.js?v=58"></script>
+<script src="js/wire/ricerca.js?v=58"></script>
+<script src="js/wire/azioni-rapide.js?v=58"></script>
+<script src="js/wire/produzione.js?v=58"></script>
+<script src="js/wire/tipi.js?v=58"></script>
+<script src="js/wire/dati.js?v=58"></script>
+<script src="js/wire/sync.js?v=58"></script>
+<script src="js/wire/aree.js?v=58"></script>
+<script src="js/wire/pwa.js?v=58"></script>
+<script src="js/boot.js?v=58"></script>
+<script type="module" src="firebase-sync.js?v=58"></script></body></html>

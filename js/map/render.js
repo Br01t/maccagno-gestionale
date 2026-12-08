@@ -41,7 +41,7 @@ function legend(){const V=o=>!hid[o.t]&&(view==="all"||o.v===view),use={};it.fil
 const row=(sw,name,u,unit)=>`<div class="lgi${u?"":" off"}">${sw}<span>${E(name)}</span></div>`;
 const kinds=c=>Object.keys(TAB[c]).filter(n=>!cfg.hide[c].includes(n)||use[c+"|"+n]);
 const sq=c=>`<i class="lgs" style="background:${c}"></i>`;
-const ln=(c,d,w)=>`<svg class="lgl" viewBox="0 0 28 10"><path d="M1 5h26" stroke="${c}" stroke-width="${w||2.6}" stroke-linecap="round" stroke-dasharray="${(d||"").split(" ").map(x=>x?(+x*3).toFixed(1):"").join(" ")}"/></svg>`;
+const ln=(c,d,w)=>`<svg class="lgl" viewBox="0 0 28 10"><path d="M1 5h26" stroke="${c}" stroke-width="${w||2.6}" stroke-linecap="${w?"butt":"round"}" stroke-dasharray="${(d||"").split(" ").map(x=>x?(+x*3).toFixed(1):"").join(" ")}"/></svg>`;
 const pt=n=>/^Cisterna/.test(n)?`<i class="lgp" style="background:#0b57d0;border-radius:4px;width:auto;min-width:26px;padding:0 3px;font-size:9px">${E(n.replace(/^Cisterna\s*/,"")||PTS[n])}</i>`:`<i class="lgp" style="background:${ptcol(n)}">${E(PTS[n])}</i>`;
 const sec=(h,rows)=>rows?`<div class="lgh">${h}</div>${rows}`:"";
 const ps=Object.keys(P).filter(k=>view==="all"||k===view).map(k=>`<div class="lgi">${sq(PC[k])}<span>Particella ${k}</span></div>`).join("");
