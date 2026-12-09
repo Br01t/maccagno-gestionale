@@ -31,3 +31,9 @@ button,summary,[role=button]{touch-action:manipulation}
 .rq em{display:block;font-style:normal;color:var(--mut,#6b7280);font-size:.88em}
 .rqa{margin-top:10px}.rqc{padding:6px 0;border-top:1px solid var(--bd,#e3e6ea)}
 .rql{margin:2px 0;font-size:.9em;line-height:1.45}.rqn{margin:2px 0;font-size:.85em;color:#b26a00}.rqs{margin:2px 0;font-size:.8em;color:var(--mut,#6b7280)}
+/* v60 — scheda acqua */
+.wbox ul.wl{list-style:none;margin:6px 0;padding:0}
+.wbox ul.wl li{margin:4px 0;font-size:13px;line-height:1.35}
+.wbox ul.wl li em{display:block;color:var(--mut,#667);font-style:normal;font-size:12px}
+.wbox p{margin:6px 0}
+#wa-r p{margin:6px 0}

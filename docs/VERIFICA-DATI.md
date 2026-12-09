@@ -73,3 +73,15 @@ NON confermato (scritto come tale nell'app):
 - Ogni area ha 4 campi opzionali (luce `sun`, terreno `sdr`, acqua `sac`, pH misurato `sph`) nella Scheda tecnica → «Sito di quest’area». Nulla è presunto: il confronto usa solo i campi compilati.
 - Regole del confronto: luce fuori dall’intervallo = non adatta; ristagno = non adatta (salvo menta, mora, aronia); acqua assente con coltura «non tollera siccità» = non adatta; pH fuori dall’intervallo tollerato = non adatta, fuori dall’ottimo ma tollerato = attenzione. Le soglie sono le fonti, non stime.
 - Test: `tests/requisiti-sito.js`.
+
+## v60 — Scheda acqua
+Nuova scheda "Acqua" nella scheda tecnica di ogni coltura e nell'elenco "Requisiti di tutte le colture", più il "Bilancio acqua" nell'elenco colture (bidoni, tetto).
+- **Gruppo** (poca acqua / regolare / non tollera siccità): da `REQ[n].ac`.
+- **Riferimento regolare**: 1 pollice a settimana = 25,4 L/m² (NC State Extension, ortaggi e frutti; fino a 2 pollici con suolo sabbioso o caldo). Non è specifico per specie né un consumo misurato. Le fonti sulle erbe non concordano (UC Stanislaus: acqua regolare per basilico, menta, prezzemolo; Univ. Florida EP617: fabbisogno basso per le erbe adulte): si usa il valore più cautelativo.
+- **A regime = 0 L** solo per le specie con fonte: Timo, Origano, Maggiorana, Salvia, Rosmarino, Lavanda, Borragine (NC State; UC Master Gardeners Sonoma; Univ. Arizona; Homes & Gardens). Rosmarino e lavanda citano anche articoli di stampa (Inland Valley Daily Bulletin), segnalati come non accademici.
+- **Zafferano**: dormienza di circa 5 mesi da inizio maggio, irrigazione dall'autunno (Alizadeh, Taylor & Francis; UVM); per campi di 3–5 anni l'irrigazione ottimale è zero con circa 300 mm di pioggia (sid.ir). Dati iraniani, non di Maccagno.
+- **Primo anno**: tutte le erbe richiedono acqua regolare fino all'attecchimento (UC Stanislaus); litri non verificati per specie, si mostra solo il limite prudente area × 25,4.
+- **Funghi su tronchi e Api**: fuori dal calcolo dei litri per scelta dell'utente.
+- **Non verificato**: Santoreggia, Elicriso, Calendula, Fiordaliso, Stella alpina (nessuna fonte specifica di fabbisogno: vale solo il gruppo); Erba cipollina (nessun dato).
+- 1 mm di pioggia su 1 m² = 1 L (fisica). Il bilancio non include perdite di tetto, filtro e troppo pieno, e non usa dati di pioggia: i litri dei bidoni e i m² del tetto li inserisce l'utente.
+- I dati di pioggia di zona (Locarno 1.657 mm/anno; Varese estate 401 mm) sono solo nella conversazione, non nell'app.
