@@ -67,3 +67,9 @@ NON confermato (scritto come tale nell'app):
 - Spesa: ogni voce accetta quantità × prezzo oppure un costo totale (il totale, se indicato, vale al posto del prezzo). Voce tubi: metri = somma dei tubi tracciati sulla mappa.
 - Stampa: «Stampa vista» e «Stampa tutte le mappe» includono la legenda (solo gli elementi presenti); PDF dalla finestra di stampa.
 - Promemoria stagionali (Oggi): finestre di semina in vivaio, trapianto, semina diretta e raccolta del calendario di riferimento per le specie che coltivi, più semine/raccolti programmati sulle colture. Il calendario è di riferimento (non una fonte verificata per Maccagno): modificabile per specie.
+
+## v59 — Dove piantare cosa
+- `js/data/requisiti.js`: requisiti di 46 colture/siti (luce, drenaggio, acqua, pH, freddo). Solo valori con fonte (RHS, università/extension, FAO); gli elenchi completi con link sono in `docs/RICERCA-REQUISITI.md`. Dove una fonte manca o si contraddice c’è il campo `nv` («non verificato») e il confronto non lo usa (erba cipollina: nessun requisito usato; stella alpina a 200–400 m: non verificato).
+- Ogni area ha 4 campi opzionali (luce `sun`, terreno `sdr`, acqua `sac`, pH misurato `sph`) nella Scheda tecnica → «Sito di quest’area». Nulla è presunto: il confronto usa solo i campi compilati.
+- Regole del confronto: luce fuori dall’intervallo = non adatta; ristagno = non adatta (salvo menta, mora, aronia); acqua assente con coltura «non tollera siccità» = non adatta; pH fuori dall’intervallo tollerato = non adatta, fuori dall’ottimo ma tollerato = attenzione. Le soglie sono le fonti, non stime.
+- Test: `tests/requisiti-sito.js`.
