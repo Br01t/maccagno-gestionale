@@ -92,3 +92,9 @@ Nuovi campi nel Sito dell'area: **pendenza** (pianeggiante, dolce, ripida, fondo
 Regole di sito con fonte: RHS *Microclimates: assessing your garden* (sud più luce e caldo; la pendenza favorisce il drenaggio; l'aria fredda ristagna nelle conche); UC ANR *Garden microclimate influences* (nord/est più fresco e umido, sud/ovest più soleggiato e asciutto; parte alta più asciutta, più ripido = più secco, il fondo raccoglie umidità); Dalhousie *Choosing a site* (evitare il piede del pendio per il gelo); UGA Extension (la pendenza migliora il drenaggio).
 Le righe Esposizione, Pendenza e Conche e gelo sono **deduzioni** da queste regole applicate ai requisiti verificati: non sono dati specifici della specie.
 **Non verificato / non presente:** tessitura del suolo per specie, altezza e ombra proiettata, vento (solo dove REQ lo cita), rischio cinghiali/caprioli, distanze per le specie senza voce di impianto (compare "non verificato").
+
+## v62 — Terrazzamenti, quote e pendenza
+Nuovo tipo di zona **Terrazzamento** (area disegnata): area in pianta e perimetro calcolati dal disegno; campi altezza muro, materiale, stato.
+Per particelle e zone: quota a monte, quota a valle, distanza **orizzontale**, fonte. Calcoli (tutti esatti, nessuna stima nascosta): dislivello = monte − valle; pendenza = dislivello / distanza (% e gradi); superficie reale = area in pianta × √(1 + pendenza²), valida solo per pendio uniforme.
+Per le particelle: controllo tra area catastale e area del perimetro disegnato.
+Le quote non vengono mai presunte: se la fonte è il DTM 5 m l'app la segnala come stima.

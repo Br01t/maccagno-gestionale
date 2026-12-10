@@ -7,7 +7,7 @@ const PG={Acqua:{Sorgente:"So",Rubinetto:"Ru",Serbatoio:"Se","Cisterna 1000 L":"
 let PTS=Object.assign({},...Object.values(PG));
 const PGC={Acqua:"#2b7bd6",Strutture:"#7a6a58",Piante:"#3f8a4a",Fauna:"#b8862b",Rilievi:"#7b5ea7"},PCOL={};
 for(const g in PG)for(const n in PG[g])PCOL[n]=PGC[g];
-let ZONES={"Sole pieno":"#f2c94c","Mezz’ombra":"#8fbf7a",Ombra:"#5c7a8c","Ristagno idrico":"#4fa3d9","Rovi e infestanti":"#7a5b3a",Pietraia:"#999","Da bonificare":"#b06f3a"};
+let ZONES={"Sole pieno":"#f2c94c","Mezz’ombra":"#8fbf7a",Ombra:"#5c7a8c","Ristagno idrico":"#4fa3d9","Rovi e infestanti":"#7a5b3a",Pietraia:"#999","Da bonificare":"#b06f3a",Terrazzamento:"#a67c52"};
 CROPS=dflt(CROPS,"#8a8a8a");
 LINES=dflt(LINES,["#555",""]);
 ZONES=dflt(ZONES,"#999");

@@ -1,0 +1,31 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(require('./openall.js'));const R=[];const chk=(n,c,i)=>R.push((c?'PASS ':'FAIL ')+n+(c?'':'  -> '+JSON.stringify(i)));const ev=(f,a)=>p.evaluate(f,a);
+await p.goto('file://'+require('path').resolve(__dirname,'..','index.html'));await p.waitForTimeout(600);
+chk('Terrazzamento è un tipo di zona',await ev(()=>Object.keys(ZONES).includes("Terrazzamento")),0);
+const c=await ev(()=>({a:quoteCalc({qa:"312,4",qb:"298,1",qd:"24"}),e:quoteCalc({qa:"290",qb:"298",qd:"10"}),z:quoteCalc({qa:"300",qb:"300",qd:"10"})}));
+chk('dislivello 14,3 m',Math.abs(c.a.dh-14.3)<1e-9,c.a);
+chk('pendenza = 14,3/24',Math.abs(c.a.pct-14.3/24*100)<1e-9&&Math.abs(c.a.deg-Math.atan(14.3/24)*180/Math.PI)<1e-9,c.a);
+chk('fattore superficie = 1/cos',Math.abs(c.a.f-1/Math.cos(Math.atan(14.3/24)))<1e-12,c.a.f);
+chk('quote invertite: errore',!!c.e.err,c.e);
+chk('piano: pendenza 0',c.z.pct===0&&c.z.f===1,c.z);
+// zona terrazzamento
+await ev(()=>{it=it.filter(x=>x.t!=="zone"&&x.t!=="pn");const k=Object.keys(P)[0],q=P[k],c0=cen(q.p);it.push({t:"zone",id:"zT",k:"Terrazzamento",l:"T1",p:[[c0[0],c0[1]],[c0[0]+10,c0[1]],[c0[0]+10,c0[1]+4],[c0[0],c0[1]+4]],v:k});save();sel=it.findIndex(x=>x.id==="zT");full=true;panel();window.__k=k});
+await p.waitForTimeout(200);
+await p.fill('#qz-a','312,4');await p.fill('#qz-b','310,0');await p.fill('#qz-d','6');await p.fill('#qz-h','1,2');await p.selectOption('#qz-s','in');await p.waitForTimeout(150);
+const z=await ev(()=>({o:it.find(x=>x.id==="zT"),t:$("qz-r").textContent}));
+chk('zona: valori salvati',z.o.qa==="312,4"&&z.o.wh==="1,2"&&z.o.ws==="in",z.o);
+chk('zona: area 40 m² e dislivello 2,40 m',/Area in pianta: 40 m²/.test(z.t)&&/Dislivello: 2,4 m/.test(z.t),z.t);
+chk('zona: altezza muro',/Altezza muro indicata: 1,2 m/.test(z.t),z.t);
+// particella
+const k=await ev(()=>window.__k);
+await ev(k=>{sel="p:"+k;full=true;panel()},k);await p.waitForTimeout(200);
+await p.fill('#qz-a','320');await p.fill('#qz-b','300');await p.fill('#qz-d','40');await p.waitForTimeout(150);
+const pc=await ev(k=>({t:$("qz-r").textContent,pn:it.find(x=>x.t==="pn"&&x.v===k),a:P[k].a,d:ar(P[k].p)}),k);
+chk('particella: salvata',pc.pn&&pc.pn.qa==="320",pc.pn);
+chk('particella: controllo catasto vs disegno',/area catastale/.test(pc.t)&&/area del perimetro disegnato/.test(pc.t),pc.t);
+chk('particella: dislivello 20 e pendenza 50%',/Dislivello: 20 m/.test(pc.t)&&/50%/.test(pc.t),pc.t);
+chk('particella: superficie reale stimata',/Superficie reale stimata/.test(pc.t),pc.t);
+const bil=await ev(()=>{const e=$("p-aree");if(e)e.hidden=false;mapList();return document.body.textContent.includes("Quote e terrazzamenti")});
+chk('riepilogo quote e terrazzamenti',bil,0);
+chk('nessun errore di pagina',errs.length===0,errs);
+console.log(R.join('\n'));await b.close();process.exit(R.some(x=>x.startsWith('FAIL'))?1:0)})();
