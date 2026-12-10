@@ -85,3 +85,10 @@ Nuova scheda "Acqua" nella scheda tecnica di ogni coltura e nell'elenco "Requisi
 - **Non verificato**: Santoreggia, Elicriso, Calendula, Fiordaliso, Stella alpina (nessuna fonte specifica di fabbisogno: vale solo il gruppo); Erba cipollina (nessun dato).
 - 1 mm di pioggia su 1 m² = 1 L (fisica). Il bilancio non include perdite di tetto, filtro e troppo pieno, e non usa dati di pioggia: i litri dei bidoni e i m² del tetto li inserisce l'utente.
 - I dati di pioggia di zona (Locarno 1.657 mm/anno; Varese estate 401 mm) sono solo nella conversazione, non nell'app.
+
+## v61 — Scheda "Dove metterla"
+Riunisce in un riquadro, quando scegli una pianta (scheda Piante dell'area) o la apri, ciò che è già verificato: luce, acqua, terreno, pH, freddo (REQ), distanze di impianto (scheda specie), vicini da evitare (consociazioni).
+Nuovi campi nel Sito dell'area: **pendenza** (pianeggiante, dolce, ripida, fondo/avvallamento) e **versante** (N/E/S/O). Il confronto li usa solo come "con attenzione", mai "non adatta".
+Regole di sito con fonte: RHS *Microclimates: assessing your garden* (sud più luce e caldo; la pendenza favorisce il drenaggio; l'aria fredda ristagna nelle conche); UC ANR *Garden microclimate influences* (nord/est più fresco e umido, sud/ovest più soleggiato e asciutto; parte alta più asciutta, più ripido = più secco, il fondo raccoglie umidità); Dalhousie *Choosing a site* (evitare il piede del pendio per il gelo); UGA Extension (la pendenza migliora il drenaggio).
+Le righe Esposizione, Pendenza e Conche e gelo sono **deduzioni** da queste regole applicate ai requisiti verificati: non sono dati specifici della specie.
+**Non verificato / non presente:** tessitura del suolo per specie, altezza e ombra proiettata, vento (solo dove REQ lo cita), rischio cinghiali/caprioli, distanze per le specie senza voce di impianto (compare "non verificato").

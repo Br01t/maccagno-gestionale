@@ -37,3 +37,11 @@ button,summary,[role=button]{touch-action:manipulation}
 .wbox ul.wl li em{display:block;color:var(--mut,#667);font-style:normal;font-size:12px}
 .wbox p{margin:6px 0}
 #wa-r p{margin:6px 0}
+.poscard{border:1px solid var(--bd,#d8dde3);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card,transparent)}
+.poscard h4{margin:0 0 6px}
+.poscard table{width:100%;border-collapse:collapse;font-size:13px}
+.poscard th{text-align:left;vertical-align:top;white-space:nowrap;padding:4px 10px 4px 0;font-weight:600;width:1%}
+.poscard td{padding:4px 0;line-height:1.35;border-top:1px solid rgba(128,128,128,.15)}
+.poscard tr:first-child td{border-top:0}
+.poscard ul.rql2{margin:4px 0 8px}
+@media(max-width:600px){.poscard th{white-space:normal}}
