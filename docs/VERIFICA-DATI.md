@@ -101,3 +101,8 @@ Le quote non vengono mai presunte: se la fonte è il DTM 5 m l'app la segnala co
 
 ## v63 — Requisiti alla scelta del tipo di coltura
 Scegliendo il tipo in Disegna → Coltura, prima di tracciare l'area, compare sotto i pulsanti la scheda: per i tipi con più specie, le specie raggruppate per sole, acqua e terreno, le specie da tenere separate (consociazioni) e una tabella per specie con sole, acqua, terreno, posizione (pendio/piano/punto basso) e freddo; per i tipi con una sola specie, la scheda "Dove metterla". Dati: REQ e regole di sito già documentate; la colonna "Dove" è dedotta. Nessun requisito inventato: le specie senza dati sono elencate come "non verificate".
+
+## v64 — Punti di raccolta dell'acqua piovana
+Nuovo gruppo di punti "Pioggia": Bidone, Cisterna pioggia, Tetto di raccolta, Telo di raccolta, Pluviometro.
+Capacità (L) e superficie di raccolta (m² in pianta) le inserisci tu: nessun valore è presunto. Il Bilancio acqua somma i punti; un valore scritto a mano nel bilancio ha la precedenza. 1 mm su 1 m² = 1 L è il massimo teorico: le perdite non sono contate.
+Il Pluviometro registra le letture in mm (data e valore): sono gli unici dati di pioggia reali del terreno.

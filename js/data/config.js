@@ -3,9 +3,9 @@ const G={"P":{"1245":{"p":[[83.6,105.4],[59.1,107.6],[50.5,107.8],[49.5,108.4],[
 let CROPS={Zafferano:"#8e5ab5",Peperoncini:"#d9534f","Erbe aromatiche":"#6fae55",Aglio:"#e0b93a","Frutti di bosco":"#c2527f",Fiori:"#f0a04b","Pepe del Sichuan":"#b5651d",Spezie:"#c4622d","Finocchietto selvatico":"#b8c43c",Levistico:"#2f8f83","Aglio orsino":"#4a7a3a",Aronia:"#4b2e6f","Api e miele":"#e0a030",Castagne:"#8a5a3c",Ortica:"#5f8f3a",Funghi:"#8b6b4a",Bosco:"#2f6b3a",Prato:"#a8c97a",Altro:"#8a8a8a"};
 let LINES={Acqua:["#2b7bd6",""],"Tubo acqua":["#0b57d0",""],"Tubo interrato":["#0b57d0","2.2 1.1"],Recinzione:["#333","1.2 .7"],Sentiero:["#a0763c",".5 .8"],Muretto:["#777",""],Scolo:["#3b8ea5","2 1"],"Linea elettrica":["#c0392b","3 1 .5 1"],"Confine bosco":["#2f6b3a","1 1"]};
 const LW={"Tubo acqua":2.2,"Tubo interrato":2.2};
-const PG={Acqua:{Sorgente:"So",Rubinetto:"Ru",Serbatoio:"Se","Cisterna 1000 L":"Cis",Pozzetto:"Po"},Strutture:{Capanno:"Ca",Accesso:"Ac",Cancello:"Cn",Contatore:"Ct",Deposito:"De"},Piante:{Albero:"Al","Castagno da frutto":"Cs",Ceppaia:"Cp",Sambuco:"Sa"},Fauna:{"Passaggio cinghiali":"Ci","Passaggio caprioli":"Pr",Fototrappola:"Ft",Arnia:"Ar"},Rilievi:{"Campione suolo":"Cm",Quota:"Q",Foto:"Fo",Tronchi:"Tr"}};
+const PG={Pioggia:{Bidone:"Bi","Cisterna pioggia":"CP","Tetto di raccolta":"Te","Telo di raccolta":"Tl",Pluviometro:"Pl"},Acqua:{Sorgente:"So",Rubinetto:"Ru",Serbatoio:"Se","Cisterna 1000 L":"Cis",Pozzetto:"Po"},Strutture:{Capanno:"Ca",Accesso:"Ac",Cancello:"Cn",Contatore:"Ct",Deposito:"De"},Piante:{Albero:"Al","Castagno da frutto":"Cs",Ceppaia:"Cp",Sambuco:"Sa"},Fauna:{"Passaggio cinghiali":"Ci","Passaggio caprioli":"Pr",Fototrappola:"Ft",Arnia:"Ar"},Rilievi:{"Campione suolo":"Cm",Quota:"Q",Foto:"Fo",Tronchi:"Tr"}};
 let PTS=Object.assign({},...Object.values(PG));
-const PGC={Acqua:"#2b7bd6",Strutture:"#7a6a58",Piante:"#3f8a4a",Fauna:"#b8862b",Rilievi:"#7b5ea7"},PCOL={};
+const PGC={Pioggia:"#12a0b8",Acqua:"#2b7bd6",Strutture:"#7a6a58",Piante:"#3f8a4a",Fauna:"#b8862b",Rilievi:"#7b5ea7"},PCOL={};
 for(const g in PG)for(const n in PG[g])PCOL[n]=PGC[g];
 let ZONES={"Sole pieno":"#f2c94c","Mezz’ombra":"#8fbf7a",Ombra:"#5c7a8c","Ristagno idrico":"#4fa3d9","Rovi e infestanti":"#7a5b3a",Pietraia:"#999","Da bonificare":"#b06f3a",Terrazzamento:"#a67c52"};
 CROPS=dflt(CROPS,"#8a8a8a");
