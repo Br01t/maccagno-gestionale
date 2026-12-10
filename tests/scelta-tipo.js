@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(require('./openall.js'));const R=[];const chk=(n,c,i)=>R.push((c?'PASS ':'FAIL ')+n+(c?'':'  -> '+JSON.stringify(i)));const ev=(f,a)=>p.evaluate(f,a);
+await p.goto('file://'+require('path').resolve(__dirname,'..','index.html'));await p.waitForTimeout(600);
+const pick=async n=>{await ev(n=>{$("tool").value="crop";fillKind();$("kind").value=n;chips()},n);await p.waitForTimeout(100);return await ev(()=>$("kinfo").textContent)};
+const ea=await pick("Erbe aromatiche");
+chk('erbe aromatiche: scheda prima di disegnare',/Cosa serve · Erbe aromatiche/.test(ea),ea.slice(0,200));
+chk('erbe: gruppi sole/acqua/terreno',/Sole/.test(ea)&&/Acqua/.test(ea)&&/Terreno/.test(ea)&&/pieno sole/.test(ea),ea.slice(0,500));
+chk('erbe: tabella per specie con Timo',/Timo/.test(ea)&&/pendio o parte alta/.test(ea),0);
+chk('erbe: separazione acqua opposta',/Da tenere separate/.test(ea),ea.slice(-400));
+const pe=await pick("Peperoncini");chk('peperoncini: scheda',/Cosa serve|Dove metterla/.test(pe),pe.slice(0,200));
+const za=await pick("Zafferano");chk('zafferano: scheda singola',/Dove metterla · Zafferano/.test(za)||/Cosa serve · Zafferano/.test(za),za.slice(0,200));
+const bo=await pick("Bosco");chk('tipo senza requisiti: nessun dato inventato',/non verificat|nessun requisito/i.test(bo)||bo==="",bo.slice(0,200));
+await ev(()=>{$("tool").value="zone";fillKind()});const zz=await ev(()=>$("kinfo").innerHTML);chk('con altri strumenti la scheda sparisce',zz==="",zz);
+const mob=await ev(()=>{const e=$("kinfo");return e.scrollWidth<=document.documentElement.clientWidth+2});chk('nessun overflow orizzontale',mob,0);
+chk('nessun errore di pagina',errs.length===0,errs);
+console.log(R.join('\n'));await b.close();process.exit(R.some(x=>x.startsWith('FAIL'))?1:0)})();

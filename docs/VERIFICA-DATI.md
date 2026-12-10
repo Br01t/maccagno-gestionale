@@ -98,3 +98,6 @@ Nuovo tipo di zona **Terrazzamento** (area disegnata): area in pianta e perimetr
 Per particelle e zone: quota a monte, quota a valle, distanza **orizzontale**, fonte. Calcoli (tutti esatti, nessuna stima nascosta): dislivello = monte − valle; pendenza = dislivello / distanza (% e gradi); superficie reale = area in pianta × √(1 + pendenza²), valida solo per pendio uniforme.
 Per le particelle: controllo tra area catastale e area del perimetro disegnato.
 Le quote non vengono mai presunte: se la fonte è il DTM 5 m l'app la segnala come stima.
+
+## v63 — Requisiti alla scelta del tipo di coltura
+Scegliendo il tipo in Disegna → Coltura, prima di tracciare l'area, compare sotto i pulsanti la scheda: per i tipi con più specie, le specie raggruppate per sole, acqua e terreno, le specie da tenere separate (consociazioni) e una tabella per specie con sole, acqua, terreno, posizione (pendio/piano/punto basso) e freddo; per i tipi con una sola specie, la scheda "Dove metterla". Dati: REQ e regole di sito già documentate; la colonna "Dove" è dedotta. Nessun requisito inventato: le specie senza dati sono elencate come "non verificate".

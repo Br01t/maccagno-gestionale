@@ -45,3 +45,9 @@ button,summary,[role=button]{touch-action:manipulation}
 .poscard tr:first-child td{border-top:0}
 .poscard ul.rql2{margin:4px 0 8px}
 @media(max-width:600px){.poscard th{white-space:normal}}
+#kinfo{max-height:46vh;overflow:auto;margin-top:6px}
+#kinfo .poscard table{font-size:12.5px}
+#kinfo .pst{overflow-x:auto}
+#kinfo .pst table{min-width:520px}
+#kinfo .poscard summary{cursor:pointer}
+#kinfo .poscard td,#kinfo .poscard th{vertical-align:top}
